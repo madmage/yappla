@@ -68,19 +68,14 @@ Actions represent the things the planner can do:
         cost=1
     )
     
-    # Action with non-deterministic effects (probabilistic planning)
-    roll_dice = Action(
-        name="roll_dice",
-        preconditions="",
+    # A 60% chance of success; the remaining probability leaves state unchanged.
+    restart_router = Action(
+        name="restart_router",
+        preconditions="internet_state == 'down'",
         effects=[
-            {"result": "1"},
-            {"result": "2"},
-            {"result": "3"},
-            {"result": "4"},
-            {"result": "5"},
-            {"result": "6"}
+            {"%": 0.6, "internet_state": "working"}
         ],
-        cost=1
+        cost=5
     )
 
 Deterministic vs Probabilistic Planning
@@ -88,7 +83,33 @@ Deterministic vs Probabilistic Planning
 
 **Deterministic Planning**: Each action produces a single, predictable outcome.
 
-**Probabilistic Planning**: Actions can produce multiple possible outcomes. The planner finds a plan that achieves the goal from any possible outcome (a contingency plan).
+**Probabilistic Planning**: Actions produce outcomes with explicit probabilities.
+`ProbabilisticPlanner` returns a policy that selects actions based on the observed
+state. Any probability mass not specified by effect outcomes is treated as an
+unchanged state. Multiple outcomes without probabilities are rejected as ambiguous.
+
+.. code-block:: python
+
+    from yappla import ProbabilisticPlanner
+
+    planner = ProbabilisticPlanner(objective="expected_cost")
+    planner.set_domain(domain)
+    result = planner.plan(initial_state, "internet_state == 'working'")
+
+    print(result.success_probability)  # 1.0 for expected_cost objective
+    print(result.expected_cost)        # probability-weighted action cost
+    print(result.policy)               # state -> chosen action and outcomes
+
+Available objectives:
+
+- ``expected_cost``: minimize expected action cost among policies that reach the
+  goal with probability 1.
+- ``max_probability``: maximize eventual goal probability, then minimize
+  expected cost among proper policies with that probability.
+- ``max_probability_horizon``: maximize goal probability within a finite number
+  of actions, then minimize expected cost among ties. Pass ``horizon=<steps>``.
+
+The probabilistic planner currently supports instantaneous actions only.
 
 Cost Functions
 ==============

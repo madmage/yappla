@@ -6,6 +6,7 @@
 
 # Core dependencies
 simpleeval
+pyyaml
 
 # Optional: unified-planning support
 # Uncomment below if you need Unified Planning integration:

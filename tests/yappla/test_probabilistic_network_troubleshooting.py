@@ -1,57 +1,132 @@
 import time
+from pathlib import Path
 
 import yappla
+import pytest
+import yaml
 from yappla.plan import PlannerOutcome
 
 from .perf import perf_line
-from .plan_report import record_plan
 
 
-def test_probabilistic_network_troubleshooting():
-    initial_state = yappla.State({"internet_state": "down", "has_tools": "no"})
-    
+DOMAIN_PATH = (
+    Path(__file__).parent.parent
+    / "domains"
+    / "network-troubleshooting-probabilistic.yaddl.yaml"
+)
+
+
+def load_probabilistic_domain():
+    definition = yaml.safe_load(DOMAIN_PATH.read_text())
     domain = yappla.PlanningDomain()
-    domain.add_action(yappla.Action("restart_router",
-        cost=5,
-        effects=[
-            {"%": 0.6, "internet_state": "working"}
-        ]
-    ))
-    domain.add_action(yappla.Action("call_isp",
-        cost=20,
-        effects=[
-            {"%": 0.9, "internet_state": "working"}
-        ]
-    ))
-    domain.add_action(yappla.Action("buy_new_router",
-        cost=100,
-        effects=[
-            {"%": 0.95, "internet_state": "working"}
-        ]
-    ))
+    domain.load_from_dict(definition)
+    initial_state = domain.get_initial_state()
+    initial_state.update(definition["states"]["internet-outage"])
+    goal = definition["goals"]["restore-internet"]["expression"]
+    return domain, initial_state, goal
 
-    goal = "internet_state == 'working'"
 
-    planner = yappla.Planner()
+def test_probabilistic_network_troubleshooting_expected_cost_policy():
+    domain, initial_state, goal = load_probabilistic_domain()
+    planner = yappla.ProbabilisticPlanner()
     planner.set_domain(domain)
-    t0 = time.perf_counter()
-    planner_result = planner.plan(initial_state, goal)
-    elapsed = time.perf_counter() - t0
+    started = time.perf_counter()
+    result = planner.plan(initial_state, goal)
+    elapsed = time.perf_counter() - started
     perf_line(
-        "probabilistic_network_troubleshooting",
+        "probabilistic_expected_cost",
         elapsed,
-        outcome=getattr(planner_result.outcome, "name", planner_result.outcome),
-        iterations=planner_result.stats.get("iterations"),
-        plan_len=len(planner_result.plan) if planner_result.plan is not None else None,
-    )
-    record_plan(
-        "probabilistic_network_troubleshooting",
-        initial_state=initial_state,
-        goal=goal,
-        result=planner_result,
-        planner_type="Planner",
+        states=result.stats.get("states"),
+        iterations=result.stats.get("iterations"),
+        outcome=result.outcome.name,
     )
 
-    assert planner_result.outcome == PlannerOutcome.SUCCESS
-    # Plan should find the cheapest action that achieves the goal
-    assert len(planner_result.plan) >= 2  # At least initial action + goal state
+    assert result.outcome == PlannerOutcome.SUCCESS
+    assert result.success_probability == 1
+    assert result.expected_cost == pytest.approx(5 / 0.6)
+    initial_key = planner._state_key(initial_state)
+    assert result.policy[initial_key]["action"] == "restart_router"
+    assert len(result.plan) >= 1
+
+
+def test_probabilistic_max_probability_with_finite_horizon():
+    domain, initial_state, goal = load_probabilistic_domain()
+    planner = yappla.ProbabilisticPlanner(
+        objective="max_probability_horizon",
+        horizon=1,
+    )
+    planner.set_domain(domain)
+    started = time.perf_counter()
+    result = planner.plan(initial_state, goal)
+    elapsed = time.perf_counter() - started
+    perf_line(
+        "probabilistic_max_probability_horizon",
+        elapsed,
+        states=result.stats.get("states"),
+        iterations=result.stats.get("iterations"),
+        outcome=result.outcome.name,
+    )
+
+    assert result.outcome == PlannerOutcome.SUCCESS
+    assert result.success_probability == pytest.approx(0.95)
+    assert result.expected_cost == pytest.approx(100)
+    initial_key = (planner._state_key(initial_state), 1)
+    assert result.policy[initial_key]["action"] == "buy_new_router"
+
+
+def test_probabilistic_max_eventual_probability_and_expected_cost():
+    domain, initial_state, goal = load_probabilistic_domain()
+    planner = yappla.ProbabilisticPlanner(objective="max_probability")
+    planner.set_domain(domain)
+    started = time.perf_counter()
+    result = planner.plan(initial_state, goal)
+    elapsed = time.perf_counter() - started
+    perf_line(
+        "probabilistic_max_probability",
+        elapsed,
+        states=result.stats.get("states"),
+        iterations=result.stats.get("iterations"),
+        outcome=result.outcome.name,
+    )
+
+    assert result.success_probability == pytest.approx(1)
+    assert result.expected_cost == pytest.approx(5 / 0.6)
+
+
+def test_probabilistic_max_probability_with_explicit_failure_outcome():
+    domain = yappla.PlanningDomain()
+    domain.add_variable(yappla.StateVariable("network", ["down", "working", "failed"], "down"))
+    domain.add_action(yappla.Action(
+        "repair_network",
+        preconditions="network == 'down'",
+        effects=[
+            {"%": 0.6, "network": "working"},
+            {"%": 0.4, "network": "failed"},
+        ],
+        cost=3,
+    ))
+    planner = yappla.ProbabilisticPlanner(objective="max_probability")
+    planner.set_domain(domain)
+
+    result = planner.plan(domain.get_initial_state(), "network == 'working'")
+
+    assert result.success_probability == pytest.approx(0.6)
+    assert result.expected_cost == pytest.approx(3)
+
+
+def test_probabilistic_planner_rejects_probability_mass_over_one():
+    domain = yappla.PlanningDomain()
+    domain.add_variable(yappla.StateVariable("network", ["down", "working"], "down"))
+    domain.add_action(yappla.Action(
+        "invalid_repair",
+        effects=[
+            {"%": 0.8, "network": "working"},
+            {"%": 0.3, "network": "down"},
+        ],
+        cost=1,
+    ))
+    planner = yappla.ProbabilisticPlanner()
+    planner.set_domain(domain)
+
+    with pytest.raises(ValueError, match="greater than 1"):
+        planner.plan(domain.get_initial_state(), "network == 'working'")

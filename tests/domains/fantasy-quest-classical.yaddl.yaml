@@ -1,0 +1,50 @@
+domain:
+  variables:
+    hero_location:
+      initial_value: village
+      values: [village, forest, castle]
+    has_sword:
+      initial_value: 'false'
+      values: ['true', 'false']
+    dragon_alive:
+      initial_value: 'true'
+      values: ['true', 'false']
+  actions:
+    travel_forest:
+      preconditions: hero_location == 'village'
+      effects:
+        hero_location: forest
+      cost: 1
+    find_sword:
+      preconditions: hero_location == 'forest' and has_sword == 'false'
+      effects:
+        has_sword: 'true'
+      cost: 1
+    travel_castle:
+      preconditions: hero_location == 'forest' and has_sword == 'true'
+      effects:
+        hero_location: castle
+      cost: 2
+    defeat_dragon:
+      preconditions: hero_location == 'castle' and has_sword == 'true' and dragon_alive == 'true'
+      effects:
+        dragon_alive: 'false'
+      cost: 5
+states:
+  village-start:
+    hero_location: village
+    has_sword: 'false'
+    dragon_alive: 'true'
+  sword-found:
+    hero_location: forest
+    has_sword: 'true'
+    dragon_alive: 'true'
+  dragon-defeated:
+    hero_location: castle
+    has_sword: 'true'
+    dragon_alive: 'false'
+goals:
+  slay-dragon:
+    expression: "dragon_alive == 'false'"
+  reach-castle:
+    expression: "hero_location == 'castle'"

@@ -561,9 +561,18 @@ class TemporalPlanner(Planner):
             # state before completion of this action
             plan.append((State(dict(current_state)), action_label))
 
-            # Apply (one) completion outcome to advance the state snapshot.
+            # Start effects are applied immediately by the temporal search, before
+            # the scheduled action's completion effects.
             if scheduled.action_type == "compiled":
                 base = scheduled.base_name
+                start_action = compiled_ops.get(base, {}).get("start")
+                if start_action is not None:
+                    start_outcomes = start_action.possible_outcomes(current_state)
+                    current_state = State(
+                        dict(choose_outcome(start_outcomes, changed_keys_for(start_action)))
+                    )
+
+                # Apply (one) completion outcome to advance the state snapshot.
                 candidates = []
                 if scheduled.aborted_requested:
                     a = compiled_ops.get(base, {}).get("aborted")

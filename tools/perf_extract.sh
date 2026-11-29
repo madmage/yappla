@@ -22,12 +22,12 @@ fi
 
 input="${1:-/dev/stdin}"
 
-# Print from the first occurrence of 'PERF ' to end-of-line.
+# Print measurement lines, excluding the pytest "PERF report" heading.
 # This handles cases where pytest prefixes output (e.g., 'tests/foo.py PERF ...').
 awk '
   {
     pos = index($0, "PERF ")
-    if (pos > 0) {
+    if (pos > 0 && substr($0, pos) ~ /^PERF [^ ]+ wall_ms=/) {
       print substr($0, pos)
     }
   }

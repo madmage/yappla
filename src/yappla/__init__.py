@@ -8,6 +8,8 @@ from .state_variable import StateVariable
 from .planning_domain import PlanningDomain
 from .planner import Planner
 from .temporal_planner import TemporalPlanner
+from .probabilistic_planner import ProbabilisticPlanner
+from .repl import YapplaRepl
 
 import subprocess
 import re
@@ -48,4 +50,3 @@ try:
 
 except Exception:
     pass
-

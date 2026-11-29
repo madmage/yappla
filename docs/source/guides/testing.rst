@@ -109,7 +109,26 @@ Test boundary conditions:
 Performance Tests
 -----------------
 
-Test with realistic problem sizes:
+The planner tests can report timings and planner statistics with ``--perf``.
+For example:
+
+.. code-block:: bash
+
+    pytest -q --perf tests/yappla \
+      --ignore=tests/yappla/oldies \
+      --ignore=tests/yappla/test_robots.py \
+      > /tmp/yappla-pytest.log
+    tools/perf_extract.sh /tmp/yappla-pytest.log
+
+The output includes stable ``PERF`` identifiers, wall-clock milliseconds,
+and available counts such as explored states and iterations. Save the extracted
+lines from each run under a distinct filename (for example
+``benchmarks/perf-YYYY-MM-DD.txt``) to compare runs over time. Timings are
+environment-dependent; compare on the same machine and Python version where
+possible. The probabilistic planner tests report timings for each supported
+objective.
+
+Tests can also cover realistic problem sizes:
 
 .. code-block:: python
 

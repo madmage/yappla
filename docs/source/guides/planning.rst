@@ -258,6 +258,21 @@ For Large Problems
 1. **Reduce state space**:
    - Fewer state variables
    - Smaller value domains
+2. **Improve action definitions**:
+   - More restrictive preconditions
+   - Avoid unnecessary non-determinism
+   - Use reasonable costs
+3. **Tune planner**:
+   - Increase iteration limits for complex problems
+   - Decrease for quick solutions
+   - Use lower verbosity levels for speed
+   - Use hierarchical planning where appropriate
+
+.. code-block:: python
+
+    # Performance-optimized configuration
+    planner.max_iterations = 50000
+    planner.max_verbosity_level = 0
 
 Temporal Planning
 =================
@@ -309,20 +324,52 @@ Temporal Plans and Action Steps
 - `{"name": "paint_room1", "time": 0.0, "duration": 10.0}`
 
 `PlannerResult.pretty_str()` renders these in a compact stable format (e.g. `paint_room1 @0.0 (dur=10.0)`).
-   - Use hierarchical planning
 
-2. **Improve action definitions**:
-   - More restrictive preconditions
-   - Avoid unnecessary non-determinism
-   - Use reasonable costs
+Probabilistic Planning
+======================
 
-3. **Tune planner**:
-   - Increase iteration limits for complex problems
-   - Decrease for quick solutions
-   - Use lower verbosity levels for speed
+Use ``ProbabilisticPlanner`` for instantaneous actions whose outcomes have
+probabilities. The planner returns an observation-based policy in
+``result.policy`` rather than a single linear sequence. Outcome mappings may
+include a ``"%"`` probability from 0 to 1; any remaining probability means the
+state is unchanged. For example, an action with a 0.6 success probability can
+be retried after its 0.4 no-op outcome.
 
 .. code-block:: python
 
-    # Performance-optimized configuration
-    planner.max_iterations = 50000
-    planner.max_verbosity_level = 0
+    from yappla import ProbabilisticPlanner
+
+    planner = ProbabilisticPlanner(objective="expected_cost")
+    planner.set_domain(domain)
+    result = planner.plan(initial_state, "internet_state == 'working'")
+
+    print(result.success_probability)
+    print(result.expected_cost)
+    print(result.policy)
+
+Select ``objective="max_probability"`` to maximize eventual goal probability,
+or ``objective="max_probability_horizon"`` with ``horizon=<positive integer>``
+to maximize success probability within that many steps. Expected cost is the
+probability-weighted sum of action costs. Probabilistic planning does not
+currently support durative actions.
+
+The ``tests/domains/emergency-power-repair-probabilistic.yaddl.yaml`` example
+demonstrates a policy with several state-dependent decisions and two outcome
+branches. Try it in the REPL:
+
+.. code-block:: text
+
+    load_domain tests/domains/emergency-power-repair-probabilistic.yaddl.yaml
+    set_state storm-damaged-substation
+    set_goal restore-emergency-power
+    plan
+
+To see ``call_isp`` selected in the network-troubleshooting example, load that
+domain and choose the state where on-site router access is unavailable:
+
+.. code-block:: text
+
+    load_domain tests/domains/network-troubleshooting-probabilistic.yaddl.yaml
+    set_state remote-support-required
+    set_goal restore-internet
+    plan

@@ -22,6 +22,9 @@ class PlannerResult:
         self.outcome = PlannerOutcome.INVALID
         self.plan = None
         self.stats = {}
+        self.policy = {}
+        self.success_probability = None
+        self.expected_cost = None
         self._planner = planner
 
     def pretty_str(self, show_state_hashes=False, only_diffs=False):
@@ -65,4 +68,3 @@ class PlannerResult:
 
 class Plan(list):
     pass
-

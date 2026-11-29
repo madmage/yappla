@@ -1,0 +1,42 @@
+domain:
+  variables:
+    internet_state:
+      initial_value: down
+      values: [down, working]
+    has_tools:
+      initial_value: 'false'
+      values: ['true', 'false']
+    router_access:
+      initial_value: available
+      values: [available, unavailable]
+  actions:
+    restart_router:
+      preconditions: internet_state == 'down' and router_access == 'available'
+      effects:
+        - "%": 0.6
+          internet_state: working
+      cost: 5
+    call_isp:
+      preconditions: internet_state == 'down'
+      effects:
+        - "%": 0.9
+          internet_state: working
+      cost: 20
+    buy_new_router:
+      preconditions: internet_state == 'down' and router_access == 'available'
+      effects:
+        - "%": 0.95
+          internet_state: working
+      cost: 100
+states:
+  internet-outage:
+    internet_state: down
+    has_tools: 'false'
+    router_access: available
+  remote-support-required:
+    internet_state: down
+    has_tools: 'false'
+    router_access: unavailable
+goals:
+  restore-internet:
+    expression: "internet_state == 'working'"

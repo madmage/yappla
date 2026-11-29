@@ -27,7 +27,10 @@ classifiers = [
     "Topic :: Scientific/Engineering :: Artificial Intelligence",
 ]
 
-dependencies = ["simpleeval"]
+dependencies = ["simpleeval", "pyyaml"]
+
+[project.scripts]
+yappla-repl = "yappla.repl:main"
 
 [project.optional-dependencies]
 unified-planning = ["unified-planning>=0.7.0"]
