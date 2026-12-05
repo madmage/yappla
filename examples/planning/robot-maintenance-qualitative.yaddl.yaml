@@ -1,0 +1,43 @@
+domain:
+  variables:
+    power_system:
+      initial_value: uninspected
+      values: [uninspected, inspecting, stable]
+    navigation_system:
+      initial_value: uncalibrated
+      values: [uncalibrated, calibrated]
+    launch_status:
+      initial_value: not_ready
+      values: [not_ready, ready]
+  actions:
+    inspect_power_system:
+      type: durative
+      conditions:
+        to_start: power_system == 'uninspected'
+      effects:
+        on_start:
+          power_system: inspecting
+        on_success:
+          power_system: stable
+    calibrate_navigation:
+      type: durative
+      conditions:
+        to_start: navigation_system == 'uncalibrated'
+      effects:
+        on_success:
+          navigation_system: calibrated
+    authorize_launch:
+      type: durative
+      conditions:
+        to_start: power_system == 'stable' and navigation_system == 'calibrated'
+      effects:
+        on_success:
+          launch_status: ready
+states:
+  preflight:
+    power_system: uninspected
+    navigation_system: uncalibrated
+    launch_status: not_ready
+goals:
+  mission-ready:
+    expression: launch_status == 'ready'

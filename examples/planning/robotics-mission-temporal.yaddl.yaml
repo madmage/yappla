@@ -20,7 +20,6 @@ domain:
       duration: 4
       conditions:
         to_start: robot_at == 'dock' and battery < 100 and robot_busy == 'false'
-        to_success: charge_robot__state == 'running'
       effects:
         on_start:
           robot_busy: 'true'
@@ -33,7 +32,6 @@ domain:
       duration: 5
       conditions:
         to_start: robot_at == 'dock' and battery >= 100 and robot_busy == 'false'
-        to_success: collect_sample__state == 'running'
       effects:
         on_start:
           robot_busy: 'true'

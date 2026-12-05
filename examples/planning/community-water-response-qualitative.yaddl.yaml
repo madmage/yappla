@@ -1,0 +1,60 @@
+domain:
+  variables:
+    access_road:
+      initial_value: blocked
+      values: [blocked, clear]
+    well_status:
+      initial_value: unassessed
+      values: [unassessed, contaminated, safe]
+    filter_stock:
+      initial_value: unavailable
+      values: [unavailable, ready]
+    water_supply:
+      initial_value: untreated
+      values: [untreated, treated, distributed]
+  actions:
+    clear_access_road:
+      type: durative
+      conditions:
+        to_start: access_road == 'blocked'
+      effects:
+        on_success:
+          access_road: clear
+    assess_well:
+      type: durative
+      conditions:
+        to_start: well_status == 'unassessed'
+      effects:
+        on_success:
+          well_status: contaminated
+    deliver_filter_stock:
+      type: durative
+      conditions:
+        to_start: filter_stock == 'unavailable'
+      effects:
+        on_success:
+          filter_stock: ready
+    treat_water:
+      type: durative
+      conditions:
+        to_start: well_status == 'contaminated' and filter_stock == 'ready' and water_supply == 'untreated'
+      effects:
+        on_success:
+          water_supply: treated
+          well_status: safe
+    distribute_water:
+      type: durative
+      conditions:
+        to_start: access_road == 'clear' and water_supply == 'treated'
+      effects:
+        on_success:
+          water_supply: distributed
+states:
+  flood-response:
+    access_road: blocked
+    well_status: unassessed
+    filter_stock: unavailable
+    water_supply: untreated
+goals:
+  safe-water-delivered:
+    expression: water_supply == 'distributed'

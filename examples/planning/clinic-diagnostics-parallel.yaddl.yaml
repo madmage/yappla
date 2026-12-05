@@ -13,7 +13,6 @@ domain:
       duration: 6
       conditions:
         to_start: blood_analyzer == 'awaiting_calibration'
-        to_success: calibrate_blood_analyzer__state == 'running'
       effects:
         on_start:
           blood_analyzer: calibrating
@@ -24,7 +23,6 @@ domain:
       duration: 4
       conditions:
         to_start: backup_generator == 'awaiting_load_test'
-        to_success: load_test_backup_generator__state == 'running'
       effects:
         on_start:
           backup_generator: testing

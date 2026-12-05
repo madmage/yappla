@@ -25,7 +25,6 @@ domain:
       duration: 5
       conditions:
         to_start: access_route == 'blocked'
-        to_success: clear_access_route__state == 'running'
       effects:
         on_start:
           access_route: clearing
@@ -36,7 +35,6 @@ domain:
       duration: 4
       conditions:
         to_start: medical_supplies == 'packed'
-        to_success: stage_medical_supplies__state == 'running'
       effects:
         on_start:
           medical_supplies: staging
@@ -47,7 +45,6 @@ domain:
       duration: 6
       conditions:
         to_start: generator == 'untested'
-        to_success: test_backup_generator__state == 'running'
       effects:
         on_start:
           generator: load_testing
@@ -58,7 +55,6 @@ domain:
       duration: 6
       conditions:
         to_start: access_route == 'clear' and medical_supplies == 'staged' and treatment_tents == 'not_erected'
-        to_success: erect_treatment_tents__state == 'running'
       effects:
         on_start:
           treatment_tents: erecting
@@ -69,7 +65,6 @@ domain:
       duration: 4
       conditions:
         to_start: treatment_tents == 'erected' and generator == 'ready' and medical_equipment == 'packed'
-        to_success: install_medical_equipment__state == 'running'
       effects:
         on_start:
           medical_equipment: installing
@@ -80,7 +75,6 @@ domain:
       duration: 1
       conditions:
         to_start: medical_equipment == 'installed' and treatment_tents == 'erected' and clinic == 'closed'
-        to_success: open_field_clinic__state == 'running'
       effects:
         on_start:
           clinic: open
