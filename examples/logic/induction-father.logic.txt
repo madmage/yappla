@@ -1,0 +1,24 @@
+%! Description: Induce a father/2 relation from parent facts, gender facts, and examples.
+%! Learning data uses @positive, @negative, and @mode declarations.
+%! Try: set_engine induction top_down
+%! Try: induce father
+
+parent(arthur, beth).
+parent(arthur, cal).
+parent(diana, erin).
+parent(fred, gina).
+male(arthur).
+male(fred).
+male(hector).
+female(diana).
+
+@positive father(arthur, beth).
+@positive father(arthur, cal).
+@positive father(fred, gina).
+@negative father(diana, erin).
+@negative father(diana, cal).
+@negative father(hector, beth).
+
+@mode parent(+,-).
+@mode male(+).
+@mode female(+).

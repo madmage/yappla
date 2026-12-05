@@ -1,0 +1,17 @@
+%! Description: Students, completed courses, prerequisites, and course eligibility.
+%! Examples:
+%!   entail can_take(mira, Course)
+%!   entail prerequisite(Course, Prior)
+% Courses, prerequisites, and student enrolments.
+student(mira).
+student(noah).
+course(logic).
+course(planning).
+course(robotics).
+completed(mira, logic).
+completed(noah, planning).
+prerequisite(planning, logic).
+prerequisite(robotics, planning).
+
+eligible(Student, Course) :- student(Student), course(Course), prerequisite(Course, Prior), completed(Student, Prior).
+can_take(Student, Course) :- eligible(Student, Course).

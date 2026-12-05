@@ -1,0 +1,8 @@
+%! Description: Test KB for assigning distinct finite integer time slots.
+%! Examples:
+%!   set_engine entailment constrained
+%!   entail schedule(PersonA, SlotA, PersonB, SlotB)
+%!   entail slot_for(alex, Slot)
+slot_for(alex, Slot) :- Slot in 1..3.
+slot_for(blair, Slot) :- Slot in 1..3.
+schedule(PersonA, SlotA, PersonB, SlotB) :- slot_for(PersonA, SlotA), slot_for(PersonB, SlotB), PersonA != PersonB, SlotA != SlotB.

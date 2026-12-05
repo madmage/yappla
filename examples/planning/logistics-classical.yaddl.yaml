@@ -1,0 +1,54 @@
+domain:
+  description: Deliver packages between a warehouse, depot, and office using a single truck.
+  variables:
+    truck_at:
+      initial_value: warehouse
+      values: [warehouse, depot, office]
+    truck_free:
+      initial_value: 'true'
+      values: ['true', 'false']
+    package_location:
+      initial_value: depot
+      values: [warehouse, depot, office, truck]
+  actions:
+    move_to_office:
+      preconditions: truck_at != 'office'
+      effects:
+        truck_at: office
+      cost: 2
+    move_to_depot:
+      preconditions: truck_at != 'depot'
+      effects:
+        truck_at: depot
+      cost: 2
+    move_to_warehouse:
+      preconditions: truck_at != 'warehouse'
+      effects:
+        truck_at: warehouse
+      cost: 2
+    load_package:
+      preconditions: truck_at == package_location and truck_free == 'true'
+      effects:
+        truck_free: 'false'
+        package_location: truck
+      cost: 1
+    unload_at_office:
+      preconditions: truck_at == 'office' and truck_free == 'false'
+      effects:
+        truck_free: 'true'
+        package_location: office
+      cost: 1
+states:
+  depot-start:
+    truck_at: warehouse
+    truck_free: 'true'
+    package_location: depot
+  package-at-office:
+    truck_at: office
+    truck_free: 'true'
+    package_location: office
+goals:
+  deliver-package:
+    expression: "package_location == 'office'"
+  keep-package-at-depot:
+    expression: "package_location == 'depot'"

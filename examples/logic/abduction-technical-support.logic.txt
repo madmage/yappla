@@ -1,0 +1,20 @@
+%! Description: Diagnose common computer symptoms by hypothesizing possible faults.
+%! Shared power_issue explains both no_display and no_boot; malware explains slow_performance.
+%! Try: abduce no_display(laptop1), no_boot(laptop1), slow_performance(laptop1)
+
+no_display(X) :- power_issue(X).
+no_display(X) :- broken_screen(X).
+no_boot(X) :- power_issue(X).
+no_boot(X) :- hard_drive_failure(X).
+slow_performance(X) :- insufficient_ram(X).
+slow_performance(X) :- malware(X).
+overheating(X) :- dust_buildup(X).
+overheating(X) :- fan_failure(X).
+
+@abducible power_issue/1 cost=2.0.
+@abducible broken_screen/1 cost=5.0.
+@abducible hard_drive_failure/1 cost=4.0.
+@abducible insufficient_ram/1 cost=1.5.
+@abducible malware/1 cost=1.0.
+@abducible dust_buildup/1 cost=1.0.
+@abducible fan_failure/1 cost=3.0.
