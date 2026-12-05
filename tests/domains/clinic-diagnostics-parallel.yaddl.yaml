@@ -1,4 +1,5 @@
 domain:
+  description: Prepare a clinic's analyzer and backup generator with concurrent timed work.
   variables:
     blood_analyzer:
       initial_value: awaiting_calibration

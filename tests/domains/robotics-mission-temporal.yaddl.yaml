@@ -1,4 +1,5 @@
 domain:
+  description: Charge a docked robot and collect a sample through timed actions.
   variables:
     robot_at:
       initial_value: dock

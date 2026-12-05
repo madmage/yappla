@@ -1,4 +1,5 @@
 domain:
+  description: Restore substation power by assessing damage and choosing uncertain repair actions.
   variables:
     damage:
       initial_value: unassessed

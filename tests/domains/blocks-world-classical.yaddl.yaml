@@ -1,4 +1,5 @@
 domain:
+  description: Stack blocks by moving clear blocks between the table and other blocks.
   variables:
     block_a_location:
       initial_value: table

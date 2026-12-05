@@ -1,4 +1,5 @@
 domain:
+  description: Deliver packages between a warehouse, depot, and office using a single truck.
   variables:
     truck_at:
       initial_value: warehouse

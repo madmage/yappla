@@ -1,4 +1,5 @@
 domain:
+  description: Deploy a field clinic by clearing access, staging supplies, and installing timed equipment.
   variables:
     access_route:
       initial_value: blocked

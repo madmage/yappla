@@ -90,7 +90,8 @@ SUMMARY OF FIXES NEEDED:
 1. ✓ DONE: Fix empty dict bug in unify check
 2. TODO: Fix negative observation handling in _compute_coverage
 3. TODO: Fix beam search algorithm to prioritize cost properly
-4. TODO: Verify all tests pass with correct expected outputs
+4. ✓ VERIFIED: All 23 tests in test_abduction03.py pass; this does not remove
+   the documented negation and beam-search limitations.
 
 ═════════════════════════════════════════════════════════════════════════════
 """

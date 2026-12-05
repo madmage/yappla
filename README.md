@@ -2,6 +2,8 @@
 
 A lightweight automated planning library implementing Dijkstra's algorithm in the state space, with support for deterministic and probabilistic planning. The library provides a clean Python API and integrates with the [Unified Planning](https://github.com/aiplan4eu/unified-planning) library.
 
+YAPPLA also includes an experimental logic engine for research and study, using standard techniques for Horn-clause entailment, finite-domain constraints, rule induction, and abductive reasoning. It reflects the original idea behind YAPPLA: to explore planning and logic reasoning in a single architecture, although the planning and logic engines are currently separate components.
+
 ## Features
 
 - **State-space planning**: Efficient Dijkstra-based state space search
@@ -9,6 +11,8 @@ A lightweight automated planning library implementing Dijkstra's algorithm in th
 - **Action support**: Deterministic and durative actions
 - **Probabilistic planning**: Support for probabilistic outcomes
 - **Unified Planning interface**: Full integration with the AIPlan4EU Unified Planning library via `up_yappla`
+- **Experimental logic engine**: Horn-clause entailment, finite-domain constraints, rule induction, and abductive reasoning
+- **Interactive REPLs**: Separate planning and logic REPLs for exploring domains and knowledge bases
 
 ## Installation
 
@@ -113,6 +117,32 @@ print("makespan", result.stats.get("makespan"))
 print(result.pretty_str())
 ```
 
+## Interactive REPL examples
+
+YAPPLA provides two interactive REPLs. The planning REPL loads YADD(L) domains
+and computes plans or policies:
+
+```text
+$ yappla-repl
+yappla> load_domain tests/domains/logistics-classical.yaddl.yaml
+yappla> set_state depot-start
+yappla> set_goal deliver-package
+yappla> plan
+```
+
+The experimental logic REPL loads a knowledge base and answers logic queries:
+
+```text
+$ yappla-logic-repl --load-kb src/yappla/experiments/logic_engine/kbs/family.logic.txt
+yappla-logic> entail ancestor(alice, X)
+yappla-logic> entail grandparent(alice, X)
+yappla-logic> list_engines
+```
+
+Type `help` in either REPL to see the available commands. The logic REPL also
+supports constrained entailment, rule induction, and abductive reasoning; see
+the [logic engine guide](docs/source/guides/LOGIC.rst) for more examples.
+
 ## Documentation
 
 Full documentation is available at [https://yappla.readthedocs.io](https://yappla.readthedocs.io)
@@ -137,4 +167,4 @@ pytest --cov=src/yappla --cov=src/up_yappla
 
 <img src="https://www.aiplan4eu-project.eu/wp-content/uploads/2021/07/euflag.png" width="60" height="40">
 
-The development of this repository has been initiated for the AIPlan4EU H2020 project (https://aiplan4eu-project.eu) that is funded by the European Commission under grant agreement number 101016442.
+Development of this repository began in 2022 as part of the AIPlan4EU H2020 project (https://aiplan4eu-project.eu), funded by the European Commission under grant agreement 101016442. Since then, development has continued intermittently in my spare time, informed by advice received during and after the project and with assistance from AI agents.

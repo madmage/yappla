@@ -346,6 +346,8 @@ class TopDownInducer(BaseInducer):
                 
                 if not pos_cov:
                     continue
+                if pos_cov == covered_pos and neg_cov == covered_neg:
+                    continue
                 
                 # Use simpler scoring: prefer rules that cover positives and avoid negatives
                 score = len(pos_cov) - len(neg_cov)
@@ -384,6 +386,8 @@ class TopDownInducer(BaseInducer):
             literals = self._generate_literals_from_mode(mode_decl, current_vars)
             
             for literal in literals:
+                if literal in rule.body:
+                    continue
                 new_body = rule.body + [literal]
                 refinements.append(RuleTemplate(rule.head, new_body))
         

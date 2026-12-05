@@ -98,10 +98,21 @@ Goals can be specified as:
     goal_obj.append({"goal": "location == 'home'"})
     goal_obj.append({"goal": "light == True", "priority": 5})
 
+Planning REPL Domain Descriptions
+=================================
+
+Add an optional ``description`` string under the YAML ``domain`` mapping to
+show a summary when using ``show_domain``. For an unwrapped domain definition,
+the description may be at the document root. The REPL renders the description
+in a separate color from the rest of the domain summary.
+
 Understanding Results
 =====================
 
 The PlannerResult contains:
+
+In the planning REPL, the ``PLAN`` or ``POLICY`` summary also reports the
+planner's iteration count and elapsed computation time in milliseconds.
 
 .. code-block:: python
 

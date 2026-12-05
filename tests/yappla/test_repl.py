@@ -16,6 +16,10 @@ def test_load_and_show_classical_domain(capsys):
 
     output = capsys.readouterr().out
     assert "Loaded domain fantasy-quest-classical.yaddl.yaml" in output
+    assert (
+        "Description: Guide a hero from the village to the castle, find a sword, "
+        "and defeat the dragon."
+    ) in output
     assert "Variables" in output
     assert "Actions" in output
     assert "defeat_dragon" in output
@@ -23,6 +27,20 @@ def test_load_and_show_classical_domain(capsys):
     assert "village-start" in output
     assert "Goals" in output
     assert "slay-dragon" in output
+
+
+def test_show_domain_colors_description(capsys):
+    repl = YapplaRepl(use_color=True)
+    repl.do_load_domain(str(DOMAINS / "fantasy-quest-classical.yaddl.yaml"))
+    capsys.readouterr()
+
+    repl.do_show_domain("")
+
+    assert (
+        "\033[96mDescription: \033[0m"
+        "\033[93mGuide a hero from the village to the castle, find a sword, "
+        "and defeat the dragon.\033[0m"
+    ) in capsys.readouterr().out
 
 
 def test_set_goal_show_goal_and_plan(capsys):
@@ -42,7 +60,11 @@ def test_set_goal_show_goal_and_plan(capsys):
         i for i, line in enumerate(lines[initial_index + 1:], initial_index + 1)
         if line.startswith("Goal: slay-dragon:")
     )
-    plan_index = next(i for i, line in enumerate(lines[goal_index + 1:], goal_index + 1) if line == "PLAN")
+    plan_index = next(
+        i
+        for i, line in enumerate(lines[goal_index + 1:], goal_index + 1)
+        if line.startswith("PLAN")
+    )
     final_index = next(i for i, line in enumerate(lines[plan_index + 1:], plan_index + 1) if line == "Final state")
     assert initial_index < goal_index < plan_index < final_index
     assert lines[initial_index + 1].startswith("  ")
@@ -51,6 +73,8 @@ def test_set_goal_show_goal_and_plan(capsys):
     assert "hero_location: 'village' -> 'forest'" in output
     assert "defeat_dragon" in output
     assert "dragon_alive: 'true' -> 'false'" in output
+    assert "iterations; elapsed " in output
+    assert " ms)" in output
 
 
 def test_set_one_variable_and_show_current_state_and_goal(capsys):
@@ -84,6 +108,8 @@ def test_temporal_plan_displays_initial_final_state_and_action_effects(capsys):
     assert "collect_sample" in output
     assert "sample_collected: 'false' -> 'true'" in output
     assert "Final state" in output
+    assert "iterations; elapsed " in output
+    assert " ms)" in output
 
 
 def test_temporal_plan_expanded_shows_compiled_lifecycle_actions(capsys):
@@ -103,6 +129,8 @@ def test_temporal_plan_expanded_shows_compiled_lifecycle_actions(capsys):
     assert "success__collect_sample @ 9" in output
     assert "sample_collected: 'false' -> 'true'" in output
     assert "Final state" in output
+    assert "iterations; elapsed " in output
+    assert " ms)" in output
 
 
 def test_expanded_temporal_plan_orders_parallel_lifecycle_events(capsys):
@@ -161,6 +189,8 @@ def test_load_probabilistic_domain_selects_probabilistic_planner(capsys):
     output = capsys.readouterr().out
     assert "ProbabilisticPlanner" in output
     assert "POLICY (expected_cost; goal probability 1.000" in output
+    assert "iterations; elapsed " in output
+    assert " ms)" in output
     assert "restart_router" in output
 
 

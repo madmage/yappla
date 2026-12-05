@@ -1,0 +1,20 @@
+%! Description: Family relationships with facts and recursive ancestry rules.
+%! Examples:
+%!   entail ancestor(alice, Descendant)
+%!   entail parent(alice, Child)
+% Basic family relationships and recursive ancestry.
+parent(alice, bob).
+parent(bob, carol).
+parent(alice, dana).
+parent(dana, eric).
+
+male(bob).
+male(eric).
+female(alice).
+female(carol).
+female(dana).
+
+ancestor(X, Y) :- parent(X, Y).
+ancestor(X, Y) :- parent(X, Z), ancestor(Z, Y).
+grandparent(X, Y) :- parent(X, Z), parent(Z, Y).
+mother(X, Y) :- parent(X, Y), female(X).

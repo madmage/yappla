@@ -1,0 +1,18 @@
+%! Description: Explore multi-step grandparent/2 induction from parent facts and examples.
+%! Modes use + for an input argument, - for an output, and ? for either.
+%! Try: set_engine induction top_down
+%! Try: induce --max-body-length 3 grandparent
+
+parent(ada, ben).
+parent(ben, cy).
+parent(cy, dee).
+parent(ada, eve).
+parent(eve, fay).
+@positive grandparent(ada, cy).
+@positive grandparent(ben, dee).
+@positive grandparent(ada, fay).
+@negative grandparent(ada, dee).
+@negative grandparent(ada, ben).
+@negative grandparent(gus, dee).
+
+@mode parent(+,?).

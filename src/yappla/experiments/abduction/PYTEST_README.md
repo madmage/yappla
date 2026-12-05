@@ -100,7 +100,7 @@ pytest test_abduction03.py -q
 - Clear test names
 - Proper fixtures for setup
 
-✅ **Production Ready**
+⚠️ **Experimental**
 - Strong assertions
 - Clear error messages
 - Good documentation
@@ -325,5 +325,10 @@ Your pytest test suite is ready for immediate use:
 cd /path/to/abduction
 pytest test_abduction03.py -v
 ```
+
+All tests passing verifies the current assertions only. The abduction engine
+still has documented limitations: beam search may be suboptimal, and
+negation-as-failure is not handled with complete abductive semantics. See
+`ISSUES_AND_FIXES.md` before relying on an explanation as optimal or complete.
 
 Enjoy! 🚀

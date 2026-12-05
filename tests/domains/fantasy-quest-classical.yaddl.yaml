@@ -1,4 +1,5 @@
 domain:
+  description: Guide a hero from the village to the castle, find a sword, and defeat the dragon.
   variables:
     hero_location:
       initial_value: village

@@ -21,6 +21,7 @@ YAPPLA is a lightweight, pure Python automated planning library implementing Dij
    guides/state_representation
    guides/actions
    guides/planning
+   guides/LOGIC
    guides/unified_planning
 
 .. toctree::

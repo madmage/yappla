@@ -1,0 +1,11 @@
+%! Description: Test KB for finite-domain coloring and pairwise disequality.
+%! Examples:
+%!   set_engine entailment constrained
+%!   entail valid_pair(ColorA, ColorB)
+%!   entail valid_coloring(A, B, C)
+color(red).
+color(green).
+color(blue).
+
+valid_pair(ColorA, ColorB) :- ColorA in {red, green, blue}, ColorB in {red, green, blue}, ColorA != ColorB.
+valid_coloring(A, B, C) :- A in {red, green, blue}, B in {red, green, blue}, C in {red, green, blue}, A != B, B != C, A != C.

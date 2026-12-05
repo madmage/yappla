@@ -9,6 +9,7 @@ import shlex
 import subprocess
 import sys
 from pathlib import Path
+from time import perf_counter
 from typing import Any, Optional
 
 import yaml
@@ -37,6 +38,7 @@ class YapplaRepl(cmd.Cmd):
         self.initial_state = None
         self.planner: Optional[Planner] = None
         self.domain_path: Optional[Path] = None
+        self.domain_description: Optional[str] = None
         self.use_color = sys.stdout.isatty() if use_color is None else use_color
 
     def color(self, text: str, code: str) -> str:
@@ -92,6 +94,10 @@ class YapplaRepl(cmd.Cmd):
         try:
             definition = yaml.safe_load(path.read_text())
             normalized = self._normalize_domain(definition)
+            domain_definition = definition.get("domain", definition)
+            description = domain_definition.get("description", definition.get("description"))
+            if description is not None and not isinstance(description, str):
+                raise ValueError("Domain 'description' must be a string")
             domain = PlanningDomain()
             domain.load_from_dict(normalized)
         except Exception as exc:
@@ -100,6 +106,7 @@ class YapplaRepl(cmd.Cmd):
 
         self.domain = domain
         self.domain_path = path
+        self.domain_description = description.strip() if description else None
         self.goal = None
         self.goal_name = None
         self.current_state_name = None
@@ -481,27 +488,42 @@ Options:
             self.write_error("--expanded is for TemporalPlanner lifecycle actions.")
             return False
 
+        started_at = perf_counter()
         try:
             initial_state = State(self._current_state())
             result = self.planner.plan(initial_state, self.goal)
         except Exception as exc:
-            self.write_error(f"Planning failed: {exc}")
+            elapsed_ms = (perf_counter() - started_at) * 1000
+            self.write_error(f"Planning failed after {elapsed_ms:.3f} ms: {exc}")
             return False
 
+        elapsed_ms = (perf_counter() - started_at) * 1000
+        iterations = result.stats.get("iterations", 0)
         if result.outcome in (PlannerOutcome.SUCCESS, PlannerOutcome.ALREADY_AT_GOAL):
             if isinstance(self.planner, ProbabilisticPlanner):
-                self._show_probabilistic_policy(result)
+                self._show_probabilistic_policy(result, iterations, elapsed_ms)
             elif expanded and isinstance(self.planner, TemporalPlanner):
-                self._show_expanded_temporal_plan(result)
+                self._show_expanded_temporal_plan(result, iterations, elapsed_ms)
             else:
-                self._show_compact_plan(result)
+                self._show_compact_plan(result, iterations, elapsed_ms)
         elif result.outcome == PlannerOutcome.FAILURE:
-            self.write(self.red("No plan found"))
+            self.write(
+                self.red(
+                    f"No plan found; {iterations} iterations; elapsed {elapsed_ms:.3f} ms"
+                )
+            )
         else:
-            self.write(self.yellow(f"Planner outcome: {result.outcome.name}"))
+            self.write(
+                self.yellow(
+                    f"Planner outcome: {result.outcome.name}; "
+                    f"{iterations} iterations; elapsed {elapsed_ms:.3f} ms"
+                )
+            )
         return False
 
-    def _show_probabilistic_policy(self, result: Any) -> None:
+    def _show_probabilistic_policy(
+        self, result: Any, iterations: int, elapsed_ms: float
+    ) -> None:
         initial_state = self._current_state()
         self._show_plan_state("Initial state", initial_state)
         goal_label = f"{self.goal_name}: " if self.goal_name else ""
@@ -509,7 +531,8 @@ Options:
         self.write(self.green(
             f"POLICY ({self.planner.objective}; "
             f"goal probability {result.success_probability:.3f}, "
-            f"expected cost {result.expected_cost:g})"
+            f"expected cost {result.expected_cost:g}; "
+            f"{iterations} iterations; elapsed {elapsed_ms:.3f} ms)"
         ))
 
         for index, entry in enumerate(result.policy.values(), start=1):
@@ -529,9 +552,13 @@ Options:
                 )
                 self.write(f"    {probability:.3f}: {state_text}")
 
-    def _show_compact_plan(self, result: Any) -> None:
+    def _show_compact_plan(self, result: Any, iterations: int, elapsed_ms: float) -> None:
         if result.plan is None:
-            self.write(self.yellow("No plan"))
+            self.write(
+                self.yellow(
+                    f"No plan; {iterations} iterations; elapsed {elapsed_ms:.3f} ms"
+                )
+            )
             return
 
         initial_state = result.plan[0][0]
@@ -543,6 +570,7 @@ Options:
         header = "PLAN"
         if makespan is not None:
             header += f" (makespan {float(makespan):g})"
+        header += f" ({iterations} iterations; elapsed {elapsed_ms:.3f} ms)"
         self.write(self.green(header))
 
         for index, (state, action) in enumerate(result.plan[:-1]):
@@ -567,9 +595,15 @@ Options:
 
         self._show_plan_state("Final state", result.plan[-1][0])
 
-    def _show_expanded_temporal_plan(self, result: Any) -> None:
+    def _show_expanded_temporal_plan(
+        self, result: Any, iterations: int, elapsed_ms: float
+    ) -> None:
         if result.plan is None:
-            self.write(self.yellow("No plan"))
+            self.write(
+                self.yellow(
+                    f"No plan; {iterations} iterations; elapsed {elapsed_ms:.3f} ms"
+                )
+            )
             return
 
         self._show_plan_state("Initial state", result.plan[0][0])
@@ -580,6 +614,7 @@ Options:
         header = "PLAN (expanded actions)"
         if makespan is not None:
             header += f" (makespan {float(makespan):g})"
+        header += f" ({iterations} iterations; elapsed {elapsed_ms:.3f} ms)"
         self.write(self.green(header))
 
         compiled_actions = self.planner.domain.actions
@@ -733,6 +768,10 @@ Options:
             self.write_error("Load a domain first.")
             return False
         self.write(self.bold("Domain ") + (self.domain_path.name if self.domain_path else "<memory>"))
+        if self.domain_description:
+            self.write(
+                self.cyan("Description: ") + self.yellow(self.domain_description)
+            )
         self.show_variables()
         self.show_actions()
         self.do_show_states("")

@@ -38,11 +38,7 @@ exclude_patterns = ["_build", "Thumbs.db", ".DS_Store"]
 pygments_style = "sphinx"
 
 # Theme configuration
-# Using default Sphinx theme (alabaster)
-# To use RTD theme: pip install sphinx_rtd_theme
-# and uncomment the line below:
-# html_theme = "sphinx_rtd_theme"
-html_theme = "alabaster"
+html_theme = "sphinx_rtd_theme"
 
 # Napoleon configuration for Google-style docstrings
 napoleon_google_docstring = True

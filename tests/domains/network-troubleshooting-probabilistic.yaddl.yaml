@@ -1,4 +1,5 @@
 domain:
+  description: Restore internet service through uncertain router, ISP, and replacement actions.
   variables:
     internet_state:
       initial_value: down

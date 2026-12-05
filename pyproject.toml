@@ -31,6 +31,7 @@ dependencies = ["simpleeval", "pyyaml"]
 
 [project.scripts]
 yappla-repl = "yappla.repl:main"
+yappla-logic-repl = "yappla.experiments.logic_engine.repl:main"
 
 [project.optional-dependencies]
 unified-planning = ["unified-planning>=0.7.0"]
@@ -56,7 +57,17 @@ Repository = "https://github.com/madmage/yappla.git"
 Issues = "https://github.com/madmage/yappla/issues"
 
 [tool.setuptools]
-packages = ["yappla", "up_yappla"]
+packages = [
+    "yappla",
+    "up_yappla",
+    "yappla.experiments",
+    "yappla.experiments.abduction",
+    "yappla.experiments.induction",
+    "yappla.experiments.logic_engine",
+]
+
+[tool.setuptools.package-data]
+"yappla.experiments.logic_engine" = ["kbs/*.logic.txt"]
 
 [tool.setuptools.package-dir]
 "" = "src"
