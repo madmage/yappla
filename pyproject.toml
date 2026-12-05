@@ -30,8 +30,8 @@ classifiers = [
 dependencies = ["simpleeval", "pyyaml"]
 
 [project.scripts]
-yappla-repl = "yappla.repl:main"
-yappla-logic-repl = "yappla.experiments.logic_engine.repl:main"
+yappla-repl = "yappla.planning.repl:main"
+yappla-logic-repl = "yappla.logic.repl:main"
 
 [project.optional-dependencies]
 unified-planning = ["unified-planning>=0.7.0"]
@@ -60,14 +60,13 @@ Issues = "https://github.com/madmage/yappla/issues"
 packages = [
     "yappla",
     "up_yappla",
-    "yappla.experiments",
-    "yappla.experiments.abduction",
-    "yappla.experiments.induction",
-    "yappla.experiments.logic_engine",
+    "yappla.planning",
+    "yappla.logic",
 ]
 
-[tool.setuptools.package-data]
-"yappla.experiments.logic_engine" = ["kbs/*.logic.txt"]
+[tool.setuptools.data-files]
+"share/yappla/examples/logic" = ["examples/logic/*.logic.txt"]
+"share/yappla/examples/planning" = ["examples/planning/*.yaddl.yaml"]
 
 [tool.setuptools.package-dir]
 "" = "src"

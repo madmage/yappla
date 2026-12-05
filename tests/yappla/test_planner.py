@@ -2,7 +2,7 @@
 import pytest
 import time
 from yappla import Planner, PlanningDomain, State, Action, StateVariable
-from yappla.plan import PlannerOutcome
+from yappla.planning.plan import PlannerOutcome
 
 from .perf import perf_line
 from .plan_report import record_plan

@@ -3,7 +3,7 @@ Experimental Rule Induction
 ===========================
 
 The logic engine exposes the existing induction prototype in
-``yappla.experiments.induction.induction11`` through three registered
+``yappla.logic.induction_prototype`` through three registered
 ``induction`` capability engines. Induction is distinct from entailment:
 ``query`` asks whether a goal follows from a KB, while ``induce`` searches for
 rules that explain labeled examples given background knowledge.
@@ -12,7 +12,7 @@ Try the examples from a source checkout:
 
 .. code-block:: console
 
-    yappla-logic-repl --load-kb src/yappla/experiments/logic_engine/kbs/induction-father.logic.txt
+    yappla-logic-repl --load-kb examples/logic/induction-father.logic.txt
 
 .. code-block:: text
 

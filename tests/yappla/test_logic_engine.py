@@ -2,24 +2,24 @@ from pathlib import Path
 
 import pytest
 
-from yappla.experiments.logic_engine.entailment import EntailmentEngine
-from yappla.experiments.logic_engine.constrained_entailment import ConstrainedEntailmentEngine
-from yappla.experiments.logic_engine.constraints import NotEqualConstraint
-from yappla.experiments.logic_engine.knowledge_base import KnowledgeBase
-from yappla.experiments.logic_engine.multi_engine import ReasoningMultiEngine
-from yappla.experiments.logic_engine.parser import (
+from yappla.logic.entailment import EntailmentEngine
+from yappla.logic.constrained_entailment import ConstrainedEntailmentEngine
+from yappla.logic.constraints import NotEqualConstraint
+from yappla.logic.knowledge_base import KnowledgeBase
+from yappla.logic.multi_engine import ReasoningMultiEngine
+from yappla.logic.parser import (
     LogicSyntaxError,
     MetadataDirective,
     parse_clause,
     parse_goals,
     parse_statement,
 )
-from yappla.experiments.logic_engine.repl import LogicEngineREPL
-from yappla.experiments.logic_engine.search import FiniteDomainSearch
-from yappla.experiments.logic_engine.terms import Atom, Compound, Variable, render, unify
+from yappla.logic.repl import LogicEngineREPL
+from yappla.logic.search import FiniteDomainSearch
+from yappla.logic.terms import Atom, Compound, Variable, render, unify
 
 
-KBS = Path(__file__).parents[2] / "src" / "yappla" / "experiments" / "logic_engine" / "kbs"
+KBS = Path(__file__).parents[2] / "examples" / "logic"
 
 
 def _engine(kb="family.logic.txt"):
@@ -334,8 +334,8 @@ def test_induction_strategies_are_registered_and_top_down_runs_in_repl(capsys):
 
 
 def test_father_induction_rule_covers_positive_and_excludes_negative_examples():
-    from yappla.experiments.induction.induction11 import CoverageComputer
-    from yappla.experiments.logic_engine.induction import InductionStrategyEngine
+    from yappla.logic.induction_prototype import CoverageComputer
+    from yappla.logic.induction import InductionStrategyEngine
 
     kb = KnowledgeBase.from_file(KBS / "induction-father.logic.txt")
     engine = InductionStrategyEngine(kb, "top_down")
@@ -359,7 +359,7 @@ def test_father_induction_rule_covers_positive_and_excludes_negative_examples():
     "strategy", ["top_down", "bottom_up", "inverse_entailment"]
 )
 def test_all_induction_strategies_accept_labeled_kb_data(strategy):
-    from yappla.experiments.logic_engine.induction import InductionStrategyEngine
+    from yappla.logic.induction import InductionStrategyEngine
 
     kb = KnowledgeBase.from_file(KBS / "induction-father.logic.txt")
     engine = InductionStrategyEngine(kb, strategy)
@@ -435,7 +435,7 @@ def test_logic_repl_collects_multiple_clauses_until_end_kb(capsys):
 
 
 def test_logic_repl_loads_cli_kb_option(capsys, monkeypatch):
-    from yappla.experiments.logic_engine.repl import main
+    from yappla.logic.repl import main
 
     repl_inputs = []
     monkeypatch.setattr(

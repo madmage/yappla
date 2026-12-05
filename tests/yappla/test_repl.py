@@ -2,10 +2,10 @@
 
 from pathlib import Path
 
-from yappla.repl import YapplaRepl
+from yappla.planning.repl import YapplaRepl
 
 
-DOMAINS = Path(__file__).parent.parent / "domains"
+DOMAINS = Path(__file__).parents[2] / "examples" / "planning"
 
 
 def test_load_and_show_classical_domain(capsys):

@@ -4,6 +4,11 @@ Planning
 
 This guide covers how to use the YAPPLA planner and interpret results.
 
+Planning classes live in ``yappla.planning``. Start the planning REPL from a
+source checkout with ``PYTHONPATH=src python -m yappla.planning``. Logic
+reasoning has its own package and REPL: ``yappla.logic`` and
+``PYTHONPATH=src python -m yappla.logic``.
+
 The Planner
 ===========
 
@@ -364,13 +369,13 @@ to maximize success probability within that many steps. Expected cost is the
 probability-weighted sum of action costs. Probabilistic planning does not
 currently support durative actions.
 
-The ``tests/domains/emergency-power-repair-probabilistic.yaddl.yaml`` example
+The ``examples/planning/emergency-power-repair-probabilistic.yaddl.yaml`` example
 demonstrates a policy with several state-dependent decisions and two outcome
 branches. Try it in the REPL:
 
 .. code-block:: text
 
-    load_domain tests/domains/emergency-power-repair-probabilistic.yaddl.yaml
+    load_domain examples/planning/emergency-power-repair-probabilistic.yaddl.yaml
     set_state storm-damaged-substation
     set_goal restore-emergency-power
     plan
@@ -380,7 +385,7 @@ domain and choose the state where on-site router access is unavailable:
 
 .. code-block:: text
 
-    load_domain tests/domains/network-troubleshooting-probabilistic.yaddl.yaml
+    load_domain examples/planning/network-troubleshooting-probabilistic.yaddl.yaml
     set_state remote-support-required
     set_goal restore-internet
     plan

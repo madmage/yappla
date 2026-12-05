@@ -9,7 +9,7 @@ planners.
 The Logic Engine
 ================
 
-The package lives in ``yappla.experiments.logic_engine`` and currently
+The package lives in ``yappla.logic`` and currently
 integrates three engines that support entailment:
 
 ``simple``
@@ -61,8 +61,8 @@ From a source checkout, start with a bundled knowledge base:
 
 .. code-block:: console
 
-    PYTHONPATH=src python -m yappla.experiments.logic_engine.repl \
-      --load-kb src/yappla/experiments/logic_engine/kbs/family.logic.txt
+    PYTHONPATH=src python -m yappla.logic \
+      --load-kb examples/logic/family.logic.txt
 
 After installing YAPPLA, the console script is also available:
 
@@ -75,7 +75,7 @@ knowledge base with ``load_kb``:
 
 .. code-block:: text
 
-    yappla-logic> load_kb src/yappla/experiments/logic_engine/kbs/robotics.logic.txt
+    yappla-logic> load_kb examples/logic/robotics.logic.txt
     Loaded robotics.logic.txt: 12 clauses; entailment engines: constrained, probabilistic, simple
 
 The REPL reads one command per prompt. Use ``help`` or ``?`` for command
@@ -317,9 +317,8 @@ The logic engine package includes four illustrative knowledge bases:
 ``university.logic.txt``
     Students, courses, prerequisites, and course eligibility.
 
-The files are under
-``src/yappla/experiments/logic_engine/kbs/`` in a source checkout and are
-included in built packages.
+The files are under ``examples/logic/`` in a source checkout. Installed
+distributions include them under ``share/yappla/examples/logic/``.
 
 Constraint test KBs
 -------------------
@@ -338,7 +337,7 @@ Load either file and select the constrained engine:
 
 .. code-block:: text
 
-    yappla-logic> load_kb src/yappla/experiments/logic_engine/kbs/test-constraints-coloring.logic.txt
+    yappla-logic> load_kb examples/logic/test-constraints-coloring.logic.txt
     yappla-logic> set_engine entailment constrained
     yappla-logic> entail valid_coloring(A, B, C)
 
@@ -349,7 +348,7 @@ The same knowledge base and dispatcher can be used without the REPL:
 
 .. code-block:: python
 
-    from yappla.experiments.logic_engine import (
+    from yappla.logic import (
         EntailmentEngine,
         KnowledgeBase,
         ReasoningMultiEngine,
@@ -387,12 +386,12 @@ same domain and disequality constraint types as constrained entailment.
 
 .. code-block:: python
 
-    from yappla.experiments.logic_engine import (
+    from yappla.logic import (
         DomainConstraint,
         FiniteDomainSearch,
         NotEqualConstraint,
     )
-    from yappla.experiments.logic_engine.terms import Atom, Variable
+    from yappla.logic.terms import Atom, Variable
 
     red, blue = Atom("red"), Atom("blue")
     first, second = Variable.create("A"), Variable.create("B")

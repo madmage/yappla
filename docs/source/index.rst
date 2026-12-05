@@ -6,6 +6,10 @@ YAPPLA - Yet Another Probabilistic Planning and Logic Architecture
 
 YAPPLA is a lightweight, pure Python automated planning library implementing Dijkstra's algorithm in the state space. It supports deterministic and durative actions, with optional integration to the `Unified Planning <https://github.com/aiplan4eu/unified-planning>`_ library.
 
+Planning APIs are in ``yappla.planning``; logic reasoning APIs are in
+``yappla.logic``. Each package provides a separate REPL through
+``python -m yappla.planning`` and ``python -m yappla.logic``.
+
 .. toctree::
    :maxdepth: 2
    :caption: Getting Started

@@ -15,7 +15,8 @@ Location
 
 - Test files: `tests/yappla/`, `tests/up_yappla/`
 - Common fixtures: `tests/conftest.py`
-- Test domains: `tests/domains/`
+- Planning examples used by tests: `examples/planning/`
+- Logic knowledge bases used by tests: `examples/logic/`
 
 Framework
 ---------

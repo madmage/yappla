@@ -3,7 +3,7 @@ Experimental Abductive Reasoning
 ================================
 
 The logic engine registers an ``abduction`` capability adapter for the
-prototype in ``yappla.experiments.abduction.abduction03``. Given background
+prototype in ``yappla.logic.abduction_prototype``. Given background
 rules, explicitly declared abducible predicates, and ground observations, it
 searches for hypotheses that explain those observations at low cost.
 
@@ -11,8 +11,8 @@ Try a bundled example from the repository root:
 
 .. code-block:: console
 
-    PYTHONPATH=src python -m yappla.experiments.logic_engine.repl \
-      --load-kb src/yappla/experiments/logic_engine/kbs/abduction-medical.logic.txt
+    PYTHONPATH=src python -m yappla.logic \
+      --load-kb examples/logic/abduction-medical.logic.txt
 
 .. code-block:: text
 
@@ -48,7 +48,7 @@ The REPL command accepts comma-separated ground observations:
 
 .. code-block:: text
 
-    yappla-logic> load_kb src/yappla/experiments/logic_engine/kbs/abduction-technical-support.logic.txt
+    yappla-logic> load_kb examples/logic/abduction-technical-support.logic.txt
     yappla-logic> abduce no_display(laptop1), no_boot(laptop1)
     Explanation 1: hypotheses: {power_issue(laptop1)}; coverage: 2; cost: 2; ...
 

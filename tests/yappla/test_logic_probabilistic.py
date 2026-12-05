@@ -3,15 +3,15 @@ from fractions import Fraction
 
 import pytest
 
-from yappla.experiments.logic_engine.abduction import AbductionReasoningEngine
-from yappla.experiments.logic_engine.constrained_entailment import ConstrainedEntailmentEngine
-from yappla.experiments.logic_engine.entailment import EntailmentEngine
-from yappla.experiments.logic_engine.induction import InductionStrategyEngine
-from yappla.experiments.logic_engine.knowledge_base import KnowledgeBase
-from yappla.experiments.logic_engine.parser import LogicSyntaxError, parse_clause
-from yappla.experiments.logic_engine.probabilistic_entailment import ProbabilisticEntailmentEngine
-from yappla.experiments.logic_engine.repl import LogicEngineREPL
-from yappla.experiments.logic_engine.terms import render
+from yappla.logic.abduction import AbductionReasoningEngine
+from yappla.logic.constrained_entailment import ConstrainedEntailmentEngine
+from yappla.logic.entailment import EntailmentEngine
+from yappla.logic.induction import InductionStrategyEngine
+from yappla.logic.knowledge_base import KnowledgeBase
+from yappla.logic.parser import LogicSyntaxError, parse_clause
+from yappla.logic.probabilistic_entailment import ProbabilisticEntailmentEngine
+from yappla.logic.repl import LogicEngineREPL
+from yappla.logic.terms import render
 
 
 def test_parser_reads_probabilities_on_facts_and_rules():

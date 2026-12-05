@@ -1,8 +1,8 @@
 import time
 
 import yappla
-from yappla.plan import PlannerOutcome
-from yappla.temporal_planner import TemporalPlanner
+from yappla.planning.plan import PlannerOutcome
+from yappla.planning.temporal_planner import TemporalPlanner
 
 from .perf import perf_line
 from .plan_report import record_plan

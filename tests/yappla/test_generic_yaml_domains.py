@@ -6,10 +6,10 @@ import pytest
 import yaml
 
 from yappla import PlanningDomain, Planner, TemporalPlanner
-from yappla.plan import PlannerOutcome
+from yappla.planning.plan import PlannerOutcome
 
 
-DOMAINS = Path(__file__).parent.parent / "domains"
+DOMAINS = Path(__file__).parents[2] / "examples" / "planning"
 
 
 def load_domain(filename):

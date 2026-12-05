@@ -4,8 +4,8 @@ import pytest
 import time
 
 import yappla
-from yappla.temporal_planner import TemporalPlanner, TemporalState, ScheduledAction
-from yappla.plan import PlannerOutcome
+from yappla.planning.temporal_planner import TemporalPlanner, TemporalState, ScheduledAction
+from yappla.planning.plan import PlannerOutcome
 
 from .perf import perf_line
 from .plan_report import record_plan

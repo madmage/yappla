@@ -4,14 +4,15 @@ from pathlib import Path
 import yappla
 import pytest
 import yaml
-from yappla.plan import PlannerOutcome
+from yappla.planning.plan import PlannerOutcome
 
 from .perf import perf_line
 
 
 DOMAIN_PATH = (
-    Path(__file__).parent.parent
-    / "domains"
+    Path(__file__).parents[2]
+    / "examples"
+    / "planning"
     / "network-troubleshooting-probabilistic.yaddl.yaml"
 )
 

@@ -25,7 +25,7 @@ disequalities during entailment; ordering constraints after predicates can
 allow bindings to resolve before the final check.
 
 The related :class:`FiniteDomainSearch
-<yappla.experiments.logic_engine.search.FiniteDomainSearch>` API solves finite
+<yappla.logic.search.FiniteDomainSearch>` API solves finite
 constraint-satisfaction problems independently of logical entailment. It
 combines depth-first backtracking with basic propagation: explicit domains
 are intersected, and a singleton value is removed from the other variable in

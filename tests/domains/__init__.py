@@ -1,1 +1,0 @@
-"""Test domains and fixtures."""

@@ -3,7 +3,7 @@ Simple Entailment Engine
 ==========================
 
 The ``simple`` engine is the baseline positive Horn-clause reasoner in
-``yappla.experiments.logic_engine``. It determines whether a goal follows from
+``yappla.logic``. It determines whether a goal follows from
 facts and rules and returns bindings for query variables.
 
 Algorithm

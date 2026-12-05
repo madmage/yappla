@@ -2,17 +2,17 @@ from pathlib import Path
 
 import pytest
 
-from yappla.experiments.abduction.abduction03 import (
+from yappla.logic.abduction_prototype import (
     AbductiveReasoner,
     KnowledgeBase as AbductionKnowledgeBase,
 )
-from yappla.experiments.logic_engine.abduction import AbductionReasoningEngine, parse_observations
-from yappla.experiments.logic_engine.knowledge_base import KnowledgeBase
-from yappla.experiments.logic_engine.multi_engine import ReasoningMultiEngine
-from yappla.experiments.logic_engine.repl import LogicEngineREPL
+from yappla.logic.abduction import AbductionReasoningEngine, parse_observations
+from yappla.logic.knowledge_base import KnowledgeBase
+from yappla.logic.multi_engine import ReasoningMultiEngine
+from yappla.logic.repl import LogicEngineREPL
 
 
-KBS = Path(__file__).parents[2] / "src" / "yappla" / "experiments" / "logic_engine" / "kbs"
+KBS = Path(__file__).parents[2] / "examples" / "logic"
 
 
 @pytest.mark.parametrize(

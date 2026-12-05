@@ -123,17 +123,17 @@ YAPPLA provides two interactive REPLs. The planning REPL loads YADD(L) domains
 and computes plans or policies:
 
 ```text
-$ yappla-repl
-yappla> load_domain tests/domains/logistics-classical.yaddl.yaml
+$ python -m yappla.planning
+yappla> load_domain examples/planning/logistics-classical.yaddl.yaml
 yappla> set_state depot-start
 yappla> set_goal deliver-package
 yappla> plan
 ```
 
-The experimental logic REPL loads a knowledge base and answers logic queries:
+The logic REPL loads a knowledge base and answers logic queries:
 
 ```text
-$ yappla-logic-repl --load-kb src/yappla/experiments/logic_engine/kbs/family.logic.txt
+$ python -m yappla.logic --load-kb examples/logic/family.logic.txt
 yappla-logic> entail ancestor(alice, X)
 yappla-logic> entail grandparent(alice, X)
 yappla-logic> list_engines
@@ -141,7 +141,8 @@ yappla-logic> list_engines
 
 Type `help` in either REPL to see the available commands. The logic REPL also
 supports constrained entailment, rule induction, and abductive reasoning; see
-the [logic engine guide](docs/source/guides/LOGIC.rst) for more examples.
+the [logic engine guide](docs/source/guides/LOGIC.rst) for more examples. The
+`yappla-repl` and `yappla-logic-repl` console commands remain available.
 
 ## Documentation
 

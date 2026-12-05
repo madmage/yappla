@@ -1,8 +1,8 @@
 import time
 
 import yappla
-from yappla.durative_action_spec import DurativeActionSpec
-from yappla.plan import PlannerOutcome
+from yappla.planning.durative_action_spec import DurativeActionSpec
+from yappla.planning.plan import PlannerOutcome
 
 from .perf import perf_line
 from .plan_report import record_plan
